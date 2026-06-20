@@ -1,0 +1,147 @@
+/* ============================================================
+   Stellas — site-3-marshrut «Твой маршрут A0→C1»
+   Структурный, авторитетный, плотный (GeekBrains-like).
+   ============================================================ */
+
+:root{
+  --bg:#F8FAFC;
+  --surface:#FFFFFF;
+  --surface-2:#EEF2F7;
+  --ink:#0B2545;
+  --ink-soft:#27406B;
+  --muted:#5C6B82;
+  --primary:#13315C;
+  --primary-ink:#FFFFFF;       /* белый на тёмно-синем = контраст ~12:1 */
+  --primary-dark:#0B2545;
+  --accent:#1B998B;
+  --line:#D5DEE9;
+  --ring:rgba(19,49,92,.4);
+
+  --radius:16px;
+  --radius-sm:11px;
+  --radius-lg:24px;
+  --shadow:0 1px 2px rgba(11,37,69,.05), 0 14px 32px -16px rgba(11,37,69,.22);
+  --shadow-lg:0 34px 70px -34px rgba(11,37,69,.5);
+  --maxw:1180px;
+
+  --font-display:"Spectral",Georgia,serif;
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+}
+
+/* headings — серьёзный serif с весом 700 */
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.01em}
+
+/* ---------- Topbar: тонкая полоса доверия ---------- */
+.topbar{background:var(--primary-dark);color:color-mix(in srgb,var(--primary-ink) 88%,transparent);font-size:.82rem}
+.topbar .container{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center;align-items:center;padding-block:.5rem}
+.topbar b{color:var(--primary-ink);font-family:var(--font-display)}
+.topbar .dot{color:var(--accent)}
+
+/* ---------- Hero: текст слева, .browser справа ---------- */
+.hero{background:
+  radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 55%),
+  linear-gradient(180deg,var(--surface-2),var(--bg) 70%);
+  border-bottom:1px solid var(--line)}
+.hero .eyebrow{color:var(--accent)}
+.hero h1 .hl{color:var(--accent)}
+.hero .lead{color:var(--ink-soft)}
+.hero-points li::before{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.browser figcaption{margin-top:.8rem}
+
+/* мини-метрики под hero-кнопками */
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:2rem;max-width:480px}
+.hero-metrics div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.8rem .7rem;text-align:center}
+.hero-metrics b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.35rem;color:var(--primary);line-height:1}
+.hero-metrics span{font-size:.76rem;color:var(--muted)}
+
+/* ---------- Eyebrow акцент по умолчанию ---------- */
+.eyebrow{color:var(--primary)}
+.eyebrow--accent{color:var(--accent)}
+.eyebrow--accent.eyebrow--pill{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+
+/* pain карточки — акцентная левая граница */
+.pain{border-left-color:var(--accent)}
+.pain b{color:var(--ink)}
+
+/* ---------- Лестница уровней (CSS) ---------- */
+.ladder{display:grid;gap:.7rem}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.2rem;box-shadow:var(--shadow);position:relative;
+}
+.step .lvl{
+  display:grid;place-items:center;width:62px;height:62px;border-radius:14px;
+  font-family:var(--font-display);font-weight:700;font-size:1.3rem;
+  background:var(--primary);color:var(--primary-ink);flex:0 0 auto;
+}
+.step .body b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:.15rem}
+.step .body span{color:var(--muted);font-size:.95rem}
+/* ступенчатый отступ — растёт по уровню */
+@media(min-width:760px){
+  .step--1{margin-left:0}
+  .step--2{margin-left:5%}
+  .step--3{margin-left:10%}
+  .step--4{margin-left:15%}
+  .step--5{margin-left:20%}
+  .step--6{margin-left:25%}
+  .step{max-width:90%}
+}
+.step--6{border-color:var(--accent);box-shadow:0 24px 50px -28px color-mix(in srgb,var(--accent) 55%,transparent)}
+.step--6 .lvl{background:var(--accent)}
+.ladder-note{margin-top:1.4rem;color:var(--muted);font-size:.95rem;text-align:center}
+
+/* ---------- Сетка тем гайдов ---------- */
+.topic-grid{display:grid;gap:.9rem}
+@media(min-width:560px){.topic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:920px){.topic-grid{grid-template-columns:repeat(3,1fr)}}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:1.1rem 1.2rem}
+.topic .t-ic{font-size:1.4rem}
+.topic b{display:block;font-family:var(--font-display);font-weight:700;margin:.3rem 0 .15rem;color:var(--ink)}
+.topic span{color:var(--muted);font-size:.92rem}
+
+/* ---------- accent для split-eyebrow ---------- */
+.split-text .eyebrow{margin-bottom:.6rem}
+
+/* список «что внутри гайда» */
+.anatomy{display:grid;gap:.7rem;margin-top:1.3rem}
+.anatomy li{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:start;font-size:1rem;color:var(--ink-soft)}
+.anatomy .n{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-family:var(--font-display);font-weight:700;font-size:.85em;flex:0 0 auto}
+
+/* ---------- Экзамены — карточки ---------- */
+.exam-grid{display:grid;gap:1rem}
+@media(min-width:560px){.exam-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.exam-grid{grid-template-columns:repeat(5,1fr)}}
+.exam{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:var(--radius-sm);padding:1.2rem 1.1rem;text-align:center}
+.exam b{display:block;font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--ink)}
+.exam span{display:block;color:var(--muted);font-size:.85rem;margin-top:.35rem}
+.exam:nth-child(odd){border-top-color:var(--accent)}
+
+/* ---------- Тёмная медиа-секция (фильмы/книги/подкасты) ---------- */
+.media-dark{background:var(--primary-dark);color:var(--primary-ink);border-radius:var(--radius-lg);overflow:hidden}
+.media-dark .split{padding:clamp(1.6rem,4vw,2.6rem)}
+.media-dark .eyebrow{color:var(--accent)}
+.media-dark h2{color:var(--primary-ink)}
+.media-dark .split-text p{color:color-mix(in srgb,var(--primary-ink) 82%,transparent)}
+.media-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.media-tags span{background:color-mix(in srgb,var(--primary-ink) 12%,transparent);border:1px solid color-mix(in srgb,var(--primary-ink) 22%,transparent);border-radius:999px;padding:.4em 1em;font-size:.85rem;font-weight:600}
+
+/* ---------- Прайс: подсветка популярного ---------- */
+.price .amount{color:var(--primary)}
+.price-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:1.4rem}
+
+/* quote-аватары — чередование акцента */
+.quote .av{background:var(--primary)}
+.quote:nth-child(even) .av{background:var(--accent)}
+
+/* ---------- Section eyebrow в head ---------- */
+.section-head .eyebrow{margin-bottom:.7rem}
+
+/* плотность: чуть теснее вертикальный ритм секций на мобиле уже задан base */
+.bonus{display:flex;gap:.8rem;align-items:center;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px dashed var(--accent);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-top:1.4rem}
+.bonus .g{font-size:1.6rem;flex:0 0 auto}
+.bonus p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.bonus b{color:var(--ink);font-family:var(--font-display)}
+
+/* footer brand */
+.site-footer .brand{font-size:1.1rem}
